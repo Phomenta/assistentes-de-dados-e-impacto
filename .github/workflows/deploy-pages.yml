@@ -1,5 +1,3 @@
-<!-- ghost:page id="main" title="deploy-pages.yml" -->
-
 name: Deploy Portal + Pacote Zip (GitHub Pages)
 on:
   push:
