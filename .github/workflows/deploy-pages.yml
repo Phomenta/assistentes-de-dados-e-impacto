@@ -24,5 +24,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+      - name: Aguardar o artefato ficar disponível na API
+        run: sleep 20
       - id: deployment
         uses: actions/deploy-pages@v4
