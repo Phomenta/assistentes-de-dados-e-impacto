@@ -1,0 +1,26 @@
+# Sistema de Skills M&A e Dados — Reforça 5.0 (Instituto Phomenta / Instituto EDP)
+
+> Kit aberto, gratuito, portável e universal de Monitoramento e Avaliação (M&A) e Dados, ancorado nos 6 pilares de M&A e no Painel de Indicadores 2026 (nível OSC e Projetos).
+
+## Roteador de Entrada (Comece aqui)
+- [00-roteador](/skills/00-roteador/SKILL.md): Triagem rápida de ambiente (Claude/Antigravity vs. ChatGPT gratuito), sensibilização LGPD e direcionamento entre as 6 skills.
+
+## Bloco 1 — Antes do Painel (Planejar, Governar e Traduzir)
+- [01-planejamento](/skills/01-planejamento/SKILL.md): Modelo lógico simplificado, corte de 3–5 indicadores (foco EDP) e Semáforo de 3 Evidências.
+- [02-governanca-raci](/skills/02-governanca-raci/SKILL.md): Matriz RACI simplificada, rotina mínima de coleta/conferência e continuidade.
+- [03-coleta-painel](/skills/03-coleta-painel/SKILL.md): Tradução de planilhas para CSV padrão e abas do Painel 2026, checagem de dados e auditoria de 20%.
+
+## Bloco 2 — Depois do Painel (Analisar, Decidir e Comunicar)
+- [04-analise-rde](/skills/04-analise-rde/SKILL.md): Análise quantitativa e qualitativa (RDE e triangulação) com checagem de relatos sensíveis.
+- [05-decisao-graficos](/skills/05-decisao-graficos/SKILL.md): Estrela do Mar orientada por evidências, Quadro de Decisão e gráficos opcionais (Mermaid/QuickChart).
+- [06-comunicacao](/skills/06-comunicacao/SKILL.md): Devolutivas e roteiro de apresentação adaptados para 3 públicos (equipe interna, financiador/EDP e comunidade).
+
+## Referências Compartilhadas (Progressive Disclosure)
+- [painel-2026-colunas](/references/painel-2026-colunas.md): Estrutura oficial das abas (Painel do ano, OSC e 7 Temas), indicadores EDP, regra N/A e casos especiais.
+- [padrao-csv-formulas](/references/padrao-csv-formulas.md): CSV padrão (numerador, base_N, sem_resposta, status_dado), fórmulas de Excel/Sheets e regra "IA não faz conta de cabeça".
+- [cuidado-dados-lgpd](/references/cuidado-dados-lgpd.md): Sensibilização, alerta em 2 níveis (identificador direto vs. contexto sensível) e anonimização opcional.
+- [semaforo-evidencias](/references/semaforo-evidencias.md): Trava das 3 confirmações (Dono, Fonte, Decisão) e auditoria por amostragem de 20%.
+
+## Referências Específicas por Skill
+- [modelo-rde](/skills/04-analise-rde/references/modelo-rde.md): Classificação RDE (Dominante, Residual, Emergente) e tabela de triangulação de 3 fontes.
+- [estrela-do-mar](/skills/05-decisao-graficos/references/estrela-do-mar.md): Regras das 5 pontas da Estrela do Mar e template de URL QuickChart.

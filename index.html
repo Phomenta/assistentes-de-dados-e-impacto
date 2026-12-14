@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>assistentes de dados e impacto — instituto phomenta · reforça 5.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* 1. DESIGN TOKENS & BASE (Manual de Marca Instituto Phomenta 2025) */
+    :root {
+      --bg: #F1F1F1;
+      --surface: #FFFFFF;
+      --surface-soft: #F7F8FA;
+      --ink: #333333;
+      --muted: #5C6270;
+      --navy: #132966;
+      --blue: #0C3287;
+      --green: #365E4A;
+      --green-hover: #284737;
+      --yellow: #F7B232;
+      --orange: #ED4A0A;
+      --border: #E4E6EC;
+      --warn-bg: #FFFBF2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-sm: 0 1px 3px rgba(19, 41, 102, 0.04);
+      --shadow-md: 0 12px 32px rgba(19, 41, 102, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: clamp(0.95rem, 1vw, 1rem);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      text-transform: lowercase;
+      letter-spacing: -0.02em;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    h1 { font-size: clamp(1.75rem, 3.4vw, 2.45rem); line-height: 1.15; color: #FFFFFF; }
+    h2 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); color: var(--navy); }
+    h3 { font-size: 1.08rem; color: var(--navy); line-height: 1.3; }
+    p { margin: 0; }
+
+    /* 2. COMPONENTES REUTILIZÁVEIS */
+    .hero {
+      background: linear-gradient(130deg, var(--navy) 0%, var(--blue) 75%, #163E9C 100%);
+      color: #FFFFFF;
+      padding: 48px 20px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-ornament {
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 340px;
+      height: 340px;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--yellow);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 600px;
+      margin-top: 12px;
+      font-size: 1.02rem;
+      font-weight: 400;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: -24px auto 0;
+      padding: 0 20px 64px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-top: 8px;
+      max-width: 740px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .channel-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .channel-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .channel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    .channel-dot-blue { background: var(--blue); }
+
+    .channel-box p { font-size: 0.91rem; color: var(--muted); }
+
+    .notice-bar {
+      background: var(--warn-bg);
+      border: 1px solid rgba(247, 178, 50, 0.55);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .notice-icon {
+      width: 22px;
+      height: 22px;
+      color: #B47808;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .manual-details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 22px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .manual-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--navy);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .manual-details summary::-webkit-details-marker { display: none; }
+
+    .manual-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--green);
+      background: #EAF2EE;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .manual-body {
+      margin-top: 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .manual-body p + p { margin-top: 10px; }
+
+    .manual-body pre {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      color: var(--ink);
+      white-space: pre;
+    }
+
+    .group-section { margin-top: 36px; }
+
+    .group-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .group-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green);
+      text-transform: lowercase;
+    }
+
+    .group-tag-blue { color: var(--blue); }
+
+    .card-featured {
+      background: linear-gradient(135deg, #F5FAF7 0%, #FFFFFF 65%);
+      border: 1.5px solid rgba(54, 94, 74, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .featured-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      max-width: 620px;
+    }
+
+    .num-badge {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--green);
+      background: #E8F1EC;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .num-badge-orange {
+      color: var(--orange);
+      background: #FDEEE8;
+    }
+
+    .num-badge-blue {
+      color: var(--blue);
+      background: #EBF0FB;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(12, 50, 135, 0.25);
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card p, .card-featured p {
+      font-size: 0.91rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--green);
+      color: #FFFFFF;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: var(--green-hover); }
+    .btn:active { transform: scale(0.99); }
+    .btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-block { width: 100%; }
+
+    .btn-navy { background: var(--navy); color: #FFFFFF; }
+    .btn-navy:hover { background: var(--blue); }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--surface-soft); border-color: var(--navy); }
+
+    .status {
+      font-size: 0.83rem;
+      color: var(--green);
+      min-height: 1.2em;
+      margin-top: 8px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .panel-install {
+      background: #F4F6FB;
+      border: 1px solid #DCE3F2;
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-top: 40px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .page-footer {
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media print {
+      .btn, .actions-row { display: none; }
+      body { background: #FFFFFF; }
+      .hero { background: var(--navy); }
+    }
+  </style>
+</head>
+<body>
+  <!-- 3. SEÇÕES SEMÂNTICAS -->
+  <header class="hero">
+    <svg class="hero-ornament" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#F7B232" stroke-width="6" />
+      <circle cx="100" cy="100" r="56" fill="none" stroke="#FFFFFF" stroke-width="4" />
+      <path d="M100 32 L114 78 L160 66 L128 100 L160 134 L114 122 L100 168 L86 122 L40 134 L72 100 L40 66 L86 78 Z" fill="#ED4A0A" />
+    </svg>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-pill">instituto phomenta · programa reforça 5.0</div>
+        <h1>assistentes de dados e impacto</h1>
+        <p class="hero-subtitle">Instruções prontas e gratuitas para transformar ferramentas de IA em agentes de apoio ao Monitoramento e Avaliação da sua organização, do planejamento ao Painel de Indicadores 2026.</p>
+      </div>
+      <a class="btn btn-glass" href="#manual-osc" onclick="document.getElementById('manual-osc').open=true">abrir guia rápido</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <main>
+      <section class="surface-card" aria-labelledby="como-funciona-title">
+        <h2 id="como-funciona-title">como este sistema funciona com agentes de IA</h2>
+        <p class="section-lead">Em vez de respostas genéricas, estes arquivos ensinam um agente de IA a conduzir você passo a passo dentro do método do Reforça 5.0. A forma de usar muda conforme a ferramenta que sua organização utiliza:</p>
+
+        <div class="compare-grid">
+          <div class="channel-box">
+            <div class="channel-head"><span class="channel-dot"></span>ChatGPT gratuito</div>
+            <p>A versão gratuita não instala pacotes nem lê links externos sozinha. Por isso, o botão de cada cartão abaixo já junta as instruções e as referências essenciais do Painel 2026 em um único texto: é só copiar, colar no chat, enviar e conversar — sem baixar nem anexar nada.</p>
+          </div>
+          <div class="channel-box">
+            <div class="channel-head"><span class="channel-dot channel-dot-blue"></span>Claude, Antigravity ou ChatGPT pago</div>
+            <p>Essas ferramentas conseguem ler links e pastas inteiras de uma vez. Se você usa uma delas, não precisa copiar cartão por cartão: basta colar o link de instalação no início da conversa ou baixar o pacote completo no final da página.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="notice-bar" role="note">
+        <svg class="notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <div>
+          Você e sua organização são responsáveis pelos dados enviados à IA. Os botões abaixo copiam apenas as regras do método — seus dados só entram depois, quando você enviar. Evite colar nomes completos, CPFs ou telefones; se precisar trocar por códigos (P1, P2), o próprio assistente ajuda você.
+        </div>
+      </aside>
+
+      <details id="manual-osc" class="manual-details">
+        <summary>
+          <span>guia rápido da osc: 4 regras para usar a IA com critério</span>
+          <span class="manual-pill">ler guia</span>
+        </summary>
+        <div class="manual-body" id="manual-content">
+          <p><strong>1. A IA apoia, quem decide é a equipe:</strong> o assistente confirma quem cuida do dado, de onde o número sai e para que decisão ele serve antes de fechar qualquer tabela.</p>
+          <p><strong>2. Comece pequeno (3 a 5 indicadores):</strong> priorize poucos dados confiáveis, começando pelos 4 indicadores pedidos pelo financiador/EDP.</p>
+          <p><strong>3. Proteja quem participa:</strong> listas nominais ficam guardadas na organização; no Painel 2026 entram apenas totais agregados.</p>
+          <p><strong>4. Confira 20% na ponta:</strong> antes de enviar um relatório, confira uma amostra nos registros originais.</p>
+        </div>
+      </details>
+
+      <section aria-labelledby="roteador-title">
+        <div class="group-header">
+          <h2 id="roteador-title">não sabe por onde começar?</h2>
+          <span class="group-tag">triagem rápida</span>
+        </div>
+
+        <article class="card-featured">
+          <div class="featured-left">
+            <span class="num-badge num-badge-orange">00</span>
+            <div>
+              <h3>por onde começar</h3>
+              <p>Faz 2 perguntas rápidas sobre o momento da sua organização e indica exatamente qual dos assistentes abaixo usar agora.</p>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn" id="btn-00-roteador" onclick="copiarSkill('00-roteador')">Copiar Assistente pronto</button>
+            <div class="status" id="st-00-roteador" aria-live="polite"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="group-section" aria-labelledby="bloco1-title">
+        <div class="group-header">
+          <h2 id="bloco1-title">bloco 1 · antes de preencher o painel</h2>
+          <span class="group-tag">planejar, organizar equipe e planilhas</span>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card-top">
+              <span class="num-badge">01</span>
+              <h3>escolher o que acompanhar</h3>
+              <p>Ajuda a escolher de 3 a 5 indicadores importantes para o projeto, sem complicar a rotina da equipe.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-block" id="btn-01-planejamento" onclick="copiarSkill('01-planejamento')">Copiar Assistente pronto</button>
+              <div class="status" id="st-01-planejamento" aria-live="polite"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="num-badge">02</span>
+              <h3>quem faz o quê na equipe</h3>
+              <p>Combina quem coleta, quem confere, em quais datas fazer e quem assume se alguém faltar.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-block" id="btn-02-governanca-raci" onclick="copiarSkill('02-governanca-raci')">Copiar Assistente pronto</button>
+              <div class="status" id="st-02-governanca-raci" aria-live="polite"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="num-badge">03</span>
+              <h3>organizar planilhas no painel 2026</h3>
+              <p>Transforma suas listas e controles atuais em tabela padrão (CSV) e nas colunas certas do Painel 2026.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-block" id="btn-03-coleta-painel" onclick="copiarSkill('03-coleta-painel')">Copiar Assistente pronto</button>
+              <div class="status" id="st-03-coleta-painel" aria-live="polite"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="group-section" aria-labelledby="bloco2-title">
+        <div class="group-header">
+          <h2 id="bloco2-title">bloco 2 · depois de ter os dados</h2>
+          <span class="group-tag group-tag-blue">analisar, decidir e prestar contas</span>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card-top">
+              <span class="num-badge num-badge-blue">04</span>
+              <h3>o que mudou na vida das pessoas</h3>
+              <p>Cruza os números do Painel com as falas dos participantes, separando fatos do que ainda é hipótese.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-navy btn-block" id="btn-04-analise-rde" onclick="copiarSkill('04-analise-rde')">Copiar Assistente pronto</button>
+              <div class="status" id="st-04-analise-rde" aria-live="polite"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="num-badge num-badge-blue">05</span>
+              <h3>decidir próximos passos e gráficos</h3>
+              <p>Organiza o que manter, ajustar ou começar no projeto e gera gráficos simples com base nos seus totais.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-navy btn-block" id="btn-05-decisao-graficos" onclick="copiarSkill('05-decisao-graficos')">Copiar Assistente pronto</button>
+              <div class="status" id="st-05-decisao-graficos" aria-live="polite"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="num-badge num-badge-blue">06</span>
+              <h3>contar resultados para cada público</h3>
+              <p>Adapta os mesmos números fechados para conversar com a equipe, o financiador (EDP) e a comunidade.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-navy btn-block" id="btn-06-comunicacao" onclick="copiarSkill('06-comunicacao')">Copiar Assistente pronto</button>
+              <div class="status" id="st-06-comunicacao" aria-live="polite"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel-install" aria-labelledby="avancado-title">
+        <h2 id="avancado-title">instalação completa para claude, antigravity ou plano pago</h2>
+        <p class="section-lead">Se a sua ferramenta lê URLs externas ou instala pacotes de skills, cole o link abaixo na primeira mensagem da conversa ou baixe o arquivo .zip para instalar no computador — ela passa a conhecer todos os 7 assistentes de uma vez. No ChatGPT gratuito, use apenas os botões acima.</p>
+        <div class="actions-row">
+          <button type="button" class="btn btn-navy" onclick="copiarLlms(this)">Copiar link para 1ª mensagem</button>
+          <a class="btn btn-outline" href="./pacote-skills-reforca-5.0.zip" download>Baixar pacote para instalar (.zip)</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">instituto phomenta · programa reforça 5.0 (parceria instituto edp) · ferramenta aberta, gratuita e sem cadastro.</footer>
+  </div>
+
+  <script>
+    const MICRO_REFS = {
+      "01-planejamento": "\n\n---\n## Micro-referência: Painel 2026 (Foco EDP)\n- Escolha de 3 a 5 indicadores.\n- Indicadores gerais com EDP=Sim na aba Projetos: Beneficiários diretos (nº), Espectadores/beneficiários pontuais (nº), Beneficiários que conseguiram trabalho ou emprego (nº) e Média de horas de capacitação por beneficiário (h).",
+      "03-coleta-painel": "\n\n---\n## Micro-referência: Painel 2026, CSV & Fórmulas\n- Abas: `Painel do ano` (1 linha/projeto), `OSC` (trimestral) e `Abas de Tema` (até 3 projetos/aba). EDP=Sim: Beneficiários diretos, Espectadores/pontuais, Trabalho/emprego e Média de horas de capacitação.\n- Sistema próprio: espelho do núcleo comum. Projeto híbrido: contagem única na aba `OSC`.\n- Regra de cálculo: nunca calcule de cabeça — devolva CSV padrão (`numerador`, `base_N`, `sem_resposta`, `status_dado`) + fórmulas de Excel/Sheets (`SOMASES`, `CONT.SE`, `=SE`).",
+      "04-analise-rde": "\n\n---\n## Micro-referência: RDE, Base N & Cálculo\n- Códigos RDE: D = Dominante, R = Residual (1–3 relatos críticos), E = Emergente.\n- Nunca faça conta de cabeça: se tiver Python ativo, rode script no CSV; se não tiver, peça os totais das fórmulas da planilha. Cheque Base (`N`), `sem resposta` e `estimado` antes de concluir.",
+      "05-decisao-graficos": "\n\n---\n## Micro-referência: Estrela do Mar & Gráficos\n- 5 pontas: Parar, Fazer menos, Manter, Fazer mais, Começar (vazio se sem evidência).\n- Nunca invente ou calcule número de cabeça para gráfico: use só totais vindos de CSV/fórmula/script; no ChatGPT free, gere URL `https://quickchart.io/chart?c=...` com totais agregados.",
+      "06-comunicacao": "\n\n---\n## Micro-referência: Comunicação & Apresentação\n- Teste 'a frase cabe no dado?': só monte apresentação/devolutiva com números fechados em CSV/Painel.\n- LGPD do Painel 2026: não divulgue percentuais sensíveis (ex.: LGBTI+) em equipes pequenas onde dê para identificar alguém, e audite 20% antes de publicar."
+    };
+
+    const SKILL_IDS = [
+      "00-roteador", "01-planejamento", "02-governanca-raci",
+      "03-coleta-painel", "04-analise-rde", "05-decisao-graficos", "06-comunicacao"
+    ];
+    const CACHE_SKILLS = {};
+
+    window.addEventListener("DOMContentLoaded", () => {
+      SKILL_IDS.forEach(id => {
+        fetch("./skills/" + id + "/SKILL.md")
+          .then(r => r.ok ? r.text() : Promise.reject())
+          .then(txt => { CACHE_SKILLS[id] = txt + (MICRO_REFS[id] || ""); })
+          .catch(() => {
+            document.getElementById("st-" + id).textContent = "Abra pelo link do portal para copiar.";
+          });
+      });
+
+      fetch("./manual-osc.md")
+        .then(r => r.ok ? r.text() : "")
+        .then(md => {
+          if (md) document.getElementById("manual-content").innerHTML = renderMarkdownSimples(md);
+        });
+    });
+
+    function copiarTextoSincrono(texto) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(texto);
+      }
+      const ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      return Promise.resolve();
+    }
+
+    function copiarLlms(btn) {
+      copiarTextoSincrono(new URL("./llms.txt", window.location.href).href).then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Link copiado!";
+        setTimeout(() => { btn.textContent = original; }, 2200);
+      });
+    }
+
+    function copiarSkill(id) {
+      const status = document.getElementById("st-" + id);
+      const texto = CACHE_SKILLS[id];
+      if (!texto) { status.textContent = "Abra pelo link do portal ou aguarde carregar."; return; }
+      copiarTextoSincrono(texto)
+        .then(() => {
+          status.textContent = "Tudo copiado! Agora é só colar no chat, enviar e conversar.";
+          setTimeout(() => { status.textContent = ""; }, 3500);
+        })
+        .catch(() => { status.textContent = "Não foi possível copiar. Tente novamente."; });
+    }
+
+    function renderMarkdownSimples(md) {
+      const preBlocks = [];
+      let html = md
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/```[\w]*\n([\s\S]*?)```/g, (_, code) => {
+          preBlocks.push("<pre>" + code + "</pre>");
+          return "@@PRE_" + (preBlocks.length - 1) + "@@";
+        })
+        .replace(/^### (.*)$/gm, "<h4>$1</h4>")
+        .replace(/^## (.*)$/gm, "<h3>$1</h3>")
+        .replace(/^# (.*)$/gm, "<h2>$1</h2>")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\n/g, "<br>");
+      preBlocks.forEach((blk, i) => {
+        html = html.replace("@@PRE_" + i + "@@", blk);
+      });
+      return html;
+    }
+  </script>
+</body>
+</html>
