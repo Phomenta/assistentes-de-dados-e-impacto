@@ -2,7 +2,7 @@
 
 # Guia Rápido da OSC — Assistentes de Dados e Impacto (Reforça 5.0)
 
-> **Para que serve:** Transformar o ChatGPT (mesmo na conta gratuita), o Claude ou o Antigravity em um assistente treinado no método do **Reforça 5.0** e no **Painel de Indicadores 2026**, sem perder o controle dos dados nem terceirizar as decisões da sua organização.
+> **Para que serve:** Funciona como uma **mini biblioteca de guias práticos**. Em vez de carregar tudo de uma vez, você entrega à IA apenas o "guia" da etapa de que precisa agora — transformando o ChatGPT (mesmo na conta gratuita), o Claude ou o Antigravity em um assistente treinado no **Reforça 5.0** e no **Painel de Indicadores 2026**, sem perder o controle dos dados.
 
 ---
 
@@ -18,6 +18,8 @@ Você **não precisa** pagar plano de IA nem saber programar. Faça **apenas 1 a
 - **Usa Claude, Antigravity ou plano pago com suporte a links?**
   1. No final da página do portal, clique em **Copiar link do índice (`llms.txt`)** e cole na conversa (ou baixe o **pacote `.zip`** uma única vez para instalar).
   2. A própria IA já passa a enxergar todos os 7 assistentes e referências automaticamente.
+
+**Atalhos na conversa:** durante o chat, você pode digitar `ajuda`, `menu`, `exemplo` ou `resumo` (com ou sem `/`) a qualquer momento para se situar ou pedir um exemplo prático.
 
 ---
 

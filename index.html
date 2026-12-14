@@ -166,6 +166,23 @@
 
     .channel-box p { font-size: 0.91rem; color: var(--muted); }
 
+    .shortcuts-tip {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .shortcuts-tip code {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--navy);
+      font-size: 0.85rem;
+    }
+
     .notice-bar {
       background: var(--warn-bg);
       border: 1px solid rgba(247, 178, 50, 0.55);
@@ -189,16 +206,21 @@
 
     .manual-details {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px 22px;
+      padding: 18px 22px;
       margin-bottom: 32px;
       box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease;
+    }
+
+    .manual-details:hover, .manual-details[open] {
+      border-color: var(--navy);
     }
 
     .manual-details summary {
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--navy);
       list-style: none;
       display: flex;
@@ -209,14 +231,32 @@
 
     .manual-details summary::-webkit-details-marker { display: none; }
 
+    .manual-summary-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .manual-summary-sub {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
     .manual-pill {
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--green);
       background: #EAF2EE;
-      padding: 4px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
+
+    .manual-pill-close { display: none; }
+    .manual-details[open] .manual-pill-open { display: none; }
+    .manual-details[open] .manual-pill-close { display: inline-block; background: #EBF0FB; color: var(--navy); }
 
     .manual-body {
       margin-top: 16px;
@@ -432,7 +472,7 @@
       <div>
         <div class="hero-pill">instituto phomenta · programa reforça 5.0</div>
         <h1>assistentes de dados e impacto</h1>
-        <p class="hero-subtitle">Instruções prontas e gratuitas para transformar ferramentas de IA em agentes de apoio ao Monitoramento e Avaliação da sua organização, do planejamento ao Painel de Indicadores 2026.</p>
+        <p class="hero-subtitle">Uma mini biblioteca de guias gratuitos para transformar ferramentas de IA em agentes de apoio ao Monitoramento e Avaliação da sua organização, do planejamento ao Painel de Indicadores 2026.</p>
       </div>
       <a class="btn btn-glass" href="#manual-osc" onclick="document.getElementById('manual-osc').open=true">abrir guia rápido</a>
     </div>
@@ -441,8 +481,8 @@
   <div class="container">
     <main>
       <section class="surface-card" aria-labelledby="como-funciona-title">
-        <h2 id="como-funciona-title">como este sistema funciona com agentes de IA</h2>
-        <p class="section-lead">Em vez de respostas genéricas, estes arquivos ensinam um agente de IA a conduzir você passo a passo dentro do método do Reforça 5.0. A forma de usar muda conforme a ferramenta que sua organização utiliza:</p>
+        <h2 id="como-funciona-title">uma mini biblioteca de guias para agentes de IA</h2>
+        <p class="section-lead">Em vez de sobrecarregar a IA com tudo de uma vez, você pega nesta mini biblioteca apenas o guia da etapa de que precisa agora. Cada guia ensina a IA a conduzir sua equipe passo a passo no método do Reforça 5.0:</p>
 
         <div class="compare-grid">
           <div class="channel-box">
@@ -454,6 +494,10 @@
             <p>Essas ferramentas conseguem ler links e pastas inteiras de uma vez. Se você usa uma delas, não precisa copiar cartão por cartão: basta colar o link de instalação no início da conversa ou baixar o pacote completo no final da página.</p>
           </div>
         </div>
+
+        <p class="shortcuts-tip">
+          Atalhos rápidos durante a conversa: digite <code>ajuda</code>, <code>menu</code>, <code>exemplo</code> ou <code>resumo</code> (com ou sem <code>/</code>) a qualquer momento para se situar ou ver exemplos práticos.
+        </p>
       </section>
 
       <aside class="notice-bar" role="note">
@@ -467,14 +511,19 @@
 
       <details id="manual-osc" class="manual-details">
         <summary>
-          <span>guia rápido da osc: 4 regras para usar a IA com critério</span>
-          <span class="manual-pill">ler guia</span>
+          <span class="manual-summary-text">
+            <span>guia rápido da osc: 5 regras para usar a IA com critério</span>
+            <span class="manual-summary-sub">Clique aqui para abrir ou fechar o passo a passo completo e a árvore de escolha dos assistentes.</span>
+          </span>
+          <span class="manual-pill manual-pill-open">▸ abrir guia</span>
+          <span class="manual-pill manual-pill-close">▾ fechar guia</span>
         </summary>
         <div class="manual-body" id="manual-content">
           <p><strong>1. A IA apoia, quem decide é a equipe:</strong> o assistente confirma quem cuida do dado, de onde o número sai e para que decisão ele serve antes de fechar qualquer tabela.</p>
           <p><strong>2. Comece pequeno (3 a 5 indicadores):</strong> priorize poucos dados confiáveis, começando pelos 4 indicadores pedidos pelo financiador/EDP.</p>
           <p><strong>3. Proteja quem participa:</strong> listas nominais ficam guardadas na organização; no Painel 2026 entram apenas totais agregados.</p>
-          <p><strong>4. Confira 20% na ponta:</strong> antes de enviar um relatório, confira uma amostra nos registros originais.</p>
+          <p><strong>4. IA não faz conta de cabeça:</strong> use tabela padrão (CSV) + fórmulas de planilha para qualquer soma, percentual ou gráfico.</p>
+          <p><strong>5. Confira 20% na ponta:</strong> antes de enviar um relatório, confira uma amostra nos registros originais.</p>
         </div>
       </details>
 
@@ -603,6 +652,8 @@
   </div>
 
   <script>
+    const ATALHOS_PADRAO = "\n\n---\n## Atalhos rápidos da conversa (aceite com ou sem /)\n- `ajuda`: explique o passo atual em linguagem simples.\n- `menu`: mostre as opções deste assistente.\n- `exemplo`: dê um exemplo prático de OSC.\n- `resumo`: resuma o que já fechamos até aqui.";
+
     const MICRO_REFS = {
       "01-planejamento": "\n\n---\n## Micro-referência: Painel 2026 (Foco EDP)\n- Escolha de 3 a 5 indicadores.\n- Indicadores gerais com EDP=Sim na aba Projetos: Beneficiários diretos (nº), Espectadores/beneficiários pontuais (nº), Beneficiários que conseguiram trabalho ou emprego (nº) e Média de horas de capacitação por beneficiário (h).",
       "03-coleta-painel": "\n\n---\n## Micro-referência: Painel 2026, CSV & Fórmulas\n- Abas: `Painel do ano` (1 linha/projeto), `OSC` (trimestral) e `Abas de Tema` (até 3 projetos/aba). EDP=Sim: Beneficiários diretos, Espectadores/pontuais, Trabalho/emprego e Média de horas de capacitação.\n- Sistema próprio: espelho do núcleo comum. Projeto híbrido: contagem única na aba `OSC`.\n- Regra de cálculo: nunca calcule de cabeça — devolva CSV padrão (`numerador`, `base_N`, `sem_resposta`, `status_dado`) + fórmulas de Excel/Sheets (`SOMASES`, `CONT.SE`, `=SE`).",
@@ -617,11 +668,15 @@
     ];
     const CACHE_SKILLS = {};
 
+    function limparMetadadoGhost(txt) {
+      return txt.replace(/^<!--\s*ghost:page[\s\S]*?-->\s*/i, "");
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       SKILL_IDS.forEach(id => {
         fetch("./skills/" + id + "/SKILL.md")
           .then(r => r.ok ? r.text() : Promise.reject())
-          .then(txt => { CACHE_SKILLS[id] = txt + (MICRO_REFS[id] || ""); })
+          .then(txt => { CACHE_SKILLS[id] = limparMetadadoGhost(txt) + (MICRO_REFS[id] || "") + ATALHOS_PADRAO; })
           .catch(() => {
             document.getElementById("st-" + id).textContent = "Abra pelo link do portal para copiar.";
           });
@@ -630,7 +685,8 @@
       fetch("./manual-osc.md")
         .then(r => r.ok ? r.text() : "")
         .then(md => {
-          if (md) document.getElementById("manual-content").innerHTML = renderMarkdownSimples(md);
+          const limpo = limparMetadadoGhost(md);
+          if (limpo) document.getElementById("manual-content").innerHTML = renderMarkdownSimples(limpo);
         });
     });
 
@@ -672,7 +728,7 @@
 
     function renderMarkdownSimples(md) {
       const preBlocks = [];
-      let html = md
+      let html = limparMetadadoGhost(md)
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         .replace(/```[\w]*\n([\s\S]*?)```/g, (_, code) => {
           preBlocks.push("<pre>" + code + "</pre>");
